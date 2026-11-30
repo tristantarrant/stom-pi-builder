@@ -1,0 +1,13 @@
+plugin:
+  name: fullbore
+  version: main
+  source:
+    type: git
+    url: https://github.com/dataforte-audio/fullbore.git
+  build:
+    - make
+  install:
+    - make install INSTALL_DIR=${LV2_DIR}
+  bundles:
+    - fullbore.lv2
+  dependencies: []

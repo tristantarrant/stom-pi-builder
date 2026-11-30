@@ -16,6 +16,7 @@
 | dm-shredmaster | Marshall Shredmaster distortion (Rust) | Rust | 1 |
 | dm-tubescreamer | Ibanez Tube Screamer overdrive (Rust) | Rust | 1 |
 | fatfrog | FatFrog overdrive pedal | Make | 1 |
+| fullbore | Fulltone Full-Drive 2 MOSFET overdrive (2009, with a 2007 era switch; Faust DSP) | Make | 1 |
 | gxaxisface | Dallas Arbiter Axis Face fuzz | Make | 1 |
 | gxbajatubedriver | Baja tube driver | Make | 1 |
 | gxboobtube | Boob Tube overdrive | Make | 1 |
