@@ -1,6 +1,6 @@
 # Plugins
 
-176 plugins across 7 build systems. All built natively on aarch64 (Pi 5).
+177 plugins across 7 build systems. All built natively on aarch64 (Pi 5).
 
 ## Overdrives & Distortion
 
@@ -29,6 +29,7 @@
 | gxfz1s | Maestro FZ-1S fuzz | Make | 1 |
 | gxguvnor | Marshall Guv'nor distortion | Make | 1 |
 | gxhotbox | Hot Box overdrive/preamp | Make | 1 |
+| highness | KAT TB Plush treble booster emulation (BC239 stage, Faust DSP) | Make | 1 |
 | gxhyperion | Hyperion fuzz | Make | 1 |
 | gxknightfuzz | Knight Fuzz distortion | Make | 1 |
 | gxliquiddrive | Liquid Drive overdrive | Make | 1 |

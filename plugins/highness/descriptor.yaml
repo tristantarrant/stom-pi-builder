@@ -1,0 +1,13 @@
+plugin:
+  name: highness
+  version: main
+  source:
+    type: git
+    url: https://github.com/dataforte-audio/highness.git
+  build:
+    - make
+  install:
+    - make install INSTALL_DIR=${LV2_DIR}
+  bundles:
+    - highness.lv2
+  dependencies: []
