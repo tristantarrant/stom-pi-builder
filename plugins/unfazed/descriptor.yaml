@@ -1,0 +1,13 @@
+plugin:
+  name: unfazed
+  version: main
+  source:
+    type: git
+    url: https://github.com/dataforte-audio/unfazed.git
+  build:
+    - make
+  install:
+    - make install INSTALL_DIR=${LV2_DIR}
+  bundles:
+    - unfazed.lv2
+  dependencies: []

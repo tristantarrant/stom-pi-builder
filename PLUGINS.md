@@ -125,6 +125,7 @@
 | mod-pitchshifter | Pitch shifter collection | Make | 8 |
 | splice-shifter | Low-latency pitch shifter, TONE3000 engine port (3 variants) | Make | 3 |
 | stone-phaser | Analog phaser emulation | Make | 2 |
+| unfazed | Four-stage JFET phaser (MXR Phase 90 / EVH90, Faust DSP) | Make | 1 |
 | wolf-shaper | Waveshaper with spline editor | Make | 1 |
 
 ## Dynamics
