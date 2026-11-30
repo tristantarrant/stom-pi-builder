@@ -3,7 +3,7 @@ plugin:
   version: main
   source:
     type: git
-    url: https://github.com/tristantarrant/coral-ensemble.git
+    url: https://github.com/dataforte-audio/coral-ensemble.git
   build:
     - make
   install:

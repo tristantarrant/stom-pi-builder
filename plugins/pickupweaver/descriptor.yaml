@@ -3,7 +3,7 @@ plugin:
   version: main
   source:
     type: git
-    url: https://github.com/tristantarrant/pickup-weaver.git
+    url: https://github.com/dataforte-audio/pickup-weaver.git
   build:
     - make
   install:

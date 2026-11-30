@@ -3,7 +3,7 @@ plugin:
   version: main
   source:
     type: git
-    url: https://github.com/tristantarrant/stringler.git
+    url: https://github.com/dataforte-audio/stringler.git
   build:
     - make
   install:

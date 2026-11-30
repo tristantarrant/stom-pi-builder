@@ -3,7 +3,7 @@ plugin:
   version: main
   source:
     type: git
-    url: https://github.com/tristantarrant/iron-lung.git
+    url: https://github.com/dataforte-audio/iron-lung.git
   build:
     - make
   install:

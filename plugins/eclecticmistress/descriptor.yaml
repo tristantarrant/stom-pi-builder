@@ -3,7 +3,7 @@ plugin:
   version: main
   source:
     type: git
-    url: https://github.com/tristantarrant/eclectic-mistress.git
+    url: https://github.com/dataforte-audio/eclectic-mistress.git
   build:
     - make
   install:
