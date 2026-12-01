@@ -1,6 +1,6 @@
 # Plugins
 
-177 plugins across 7 build systems. All built natively on aarch64 (Pi 5).
+178 plugins across 7 build systems. All built natively on aarch64 (Pi 5).
 
 ## Overdrives & Distortion
 
@@ -145,6 +145,7 @@
 
 | Plugin | Description | Build | Bundles |
 |---|---|---|---|
+| whycry | Why Cry? — switchless inductor wah: six traced wah circuits, MIDI CC treadle, auto heel bypass (Faust DSP) | Make | 1 |
 | harmonicexciter | Harmonic exciter/enhancer | Make | 1 |
 | pickupweaver | Guitar pickup, hollow-body and tone-pot simulation (C++ SIMD DSP) | Make | 1 |
 | x42-fil4 | 4-band parametric EQ | Make | 1 |
