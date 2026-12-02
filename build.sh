@@ -610,13 +610,13 @@ inject_description() {
 generate_vst3_wrapper() {
   echo "=== VST3 Wrapper: $NAME ==="
 
-  local VST3_SCAN="${VST3_SCAN:-rustyfoot-vst3-scan}"
+  local VST3_SCAN="${VST3_SCAN:-stom-pi-vst3-scan}"
   if ! command -v "$VST3_SCAN" >/dev/null 2>&1; then
     echo "Warning: $VST3_SCAN not found, skipping VST3 wrapper generation"
     return 1
   fi
 
-  local VST3_WRAPPER_SO="${VST3_WRAPPER_SO:-/usr/lib/rustyfoot/vst3-wrapper.so}"
+  local VST3_WRAPPER_SO="${VST3_WRAPPER_SO:-/usr/lib/stom-pi/vst3-wrapper.so}"
 
   # Find .vst3 bundles matching this plugin name
   local vst3_bundles=$(find "$PREFIX_DIR" -maxdepth 3 -type d -name "${NAME}.vst3" 2>/dev/null)

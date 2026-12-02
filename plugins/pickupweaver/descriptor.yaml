@@ -5,9 +5,9 @@ plugin:
     type: git
     url: https://github.com/dataforte-audio/pickup-weaver.git
   build:
-    - make
+    - make FORMATS=lv2
   install:
-    - make install INSTALL_DIR=${LV2_DIR}
+    - make install FORMATS=lv2 INSTALL_DIR=${LV2_DIR}
   bundles:
     - pickup_weaver.lv2
   dependencies: []

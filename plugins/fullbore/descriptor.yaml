@@ -5,9 +5,9 @@ plugin:
     type: git
     url: https://github.com/dataforte-audio/fullbore.git
   build:
-    - make
+    - make FORMATS=lv2_sep
   install:
-    - make install INSTALL_DIR=${LV2_DIR}
+    - make install FORMATS=lv2_sep INSTALL_DIR=${LV2_DIR}
   bundles:
     - fullbore.lv2
   dependencies: []

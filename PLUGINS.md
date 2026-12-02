@@ -119,7 +119,7 @@
 | dm-vibrato | Vibrato effect (Rust) | Rust | 1 |
 | dm-whammy | Digitech Whammy pitch shifter (Rust) | Rust | 1 |
 | eclecticmistress | Electro-Harmonix Electric Mistress flanger (Faust DSP) | Make | 1 |
-| coralensemble | BOSS CE-2 / CE-2B chorus emulation (Faust DSP) | Make | 1 |
+| coralensemble | BOSS CE-2 / CE-2B chorus with CE-2W CE-1 modes and stereo output (Faust DSP) | Make | 1 |
 | gxquack | Auto-wah/envelope filter | Make | 1 |
 | gxslowgear | Slow gear (auto swell) | Make | 1 |
 | gxswitchlesswah | Switchless auto-wah | Make | 1 |
@@ -130,6 +130,13 @@
 | stone-phaser | Analog phaser emulation | Make | 2 |
 | unfazed | Four-stage JFET phaser (MXR Phase 90 / EVH90, Faust DSP) | Make | 1 |
 | wolf-shaper | Waveshaper with spline editor | Make | 1 |
+
+## Pitch Shifters & Octaves
+
+| Plugin | Description | Build | Bundles |
+|---|---|---|---|
+| polyfold | Polyphonic octave generator (EHX POG3-style): sub-2 / sub-1 / fifth / +1 / +2 with per-voice pan, attack and a multimode filter with envelope (DPF) | Make | 1 |
+| understudy | BOSS OC-2 octave emulation: JFET-switched flip-flop dividers, peak-held tracking chain, three-pot mixer (Faust DSP) | Make | 1 |
 
 ## Dynamics
 
