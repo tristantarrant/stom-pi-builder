@@ -1,6 +1,6 @@
 # Plugins
 
-178 plugins across 7 build systems. All built natively on aarch64 (Pi 5).
+179 plugins across 7 build systems. All built natively on aarch64 (Pi 5).
 
 ## Overdrives & Distortion
 
@@ -61,6 +61,7 @@
 | mod-distortion | MOD distortion plugins | Make | 2 |
 | nhe-factotum | Octave fuzz drive | Make | 1 |
 | octobass | OctoBASS distortion (Neural Amp Modeler A2, CMake monorepo) | CMake | 1 |
+| overbrew | Interfax Harmonic Percolator hybrid germanium/silicon fuzz-drive: stock/Albini component sets, Ge/Off/Si clipper (circuit-solver C++ DSP) | Make | 1 |
 | chow-centaur | Klon Centaur transparent overdrive (JUCE, needs patches) | CMake | 1 |
 
 ## Amp Simulators & Cabinets
