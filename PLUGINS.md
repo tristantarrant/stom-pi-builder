@@ -1,6 +1,6 @@
 # Plugins
 
-179 plugins across 7 build systems. All built natively on aarch64 (Pi 5).
+181 plugins across 7 build systems. All built natively on aarch64 (Pi 5).
 
 ## Overdrives & Distortion
 
@@ -8,6 +8,7 @@
 |---|---|---|---|
 | bluesbreaker | Marshall Bluesbreaker overdrive emulation | Make | 1 |
 | bluesfuse | BluesFuse Preamp — Xotic BB Preamp overdrive: 1.5 / AT / Bass / Comp / MB variants (Faust DSP) | Make | 1 |
+| cheekyape | DigiTech Bad Monkey tube overdrive: TS clipper + 107 Hz gyrator LOW and active HIGH, AMP/MIXER outputs (Faust DSP) | Make | 1 |
 | collisiondrive | CollisionDrive overdrive pedal | Make | 1 |
 | dm-ds1 | Boss DS-1 distortion (Rust) | Rust | 1 |
 | dm-fuzz | Fuzz distortion (Rust) | Rust | 1 |
@@ -106,6 +107,7 @@
 | dm-spaceecho | Roland Space Echo emulation (Rust) | Rust | 1 |
 | dm-timewarp | Time-warping delay (Rust) | Rust | 1 |
 | echomatica | 1960s Italian multi-tap tape/drum echo | Make/DPF | 1 |
+| ferric | Tape echo with three virtual tape machines (El Capistan v2-inspired, Faust DSP) | Make | 1 |
 | nhe-can-abyss | Oil can delay (mono + stereo) | Make | 2 |
 | nhe-ec280 | Early BBD echo/reverb | Make | 1 |
 | nhe-multiplay2020 | Experimental delay/looper (Digitech Multiplay 20/20) | Make | 1 |
