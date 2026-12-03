@@ -132,6 +132,7 @@
 | stone-phaser | Analog phaser emulation | Make | 2 |
 | unfazed | Four-stage JFET phaser (MXR Phase 90 / EVH90, Faust DSP) | Make | 1 |
 | wolf-shaper | Waveshaper with spline editor | Make | 1 |
+| tinderbox | Tremolo and reverb: three tremolo circuits and three reverbs (Flint v2-inspired, Faust DSP) | Make | 1 |
 
 ## Pitch Shifters & Octaves
 
