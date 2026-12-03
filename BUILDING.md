@@ -367,7 +367,20 @@ and styling. Sources:
    can be copied into an `overlay/` directory in the plugin folder and are
    applied after build.
 
-4. **Missing** — Plugins without modgui get a default thumbnail in the web UI.
+4. **From `data/stom-pi-data`** — Our own metadata overrides live in
+   `data/stom-pi-data/plugins/<Bundle>.lv2/`. Unlike the upstream data
+   submodules (`data/mod-lv2-data`, `data/lv2-data-creative-commons`), which
+   only fill gaps so a stale TTL cannot desync the compiled `.so`, this tree
+   is authoritative for `modgui.ttl` and `modgui/`: its files replace whatever
+   the plugin's `make install` produced. `build.sh` also adds the
+   `rdfs:seeAlso <modgui.ttl>` link to the manifest when the upstream one
+   lacks it, otherwise lilv never loads the GUI.
+
+   Use this for plugins whose upstream bundle ships a modgui.ttl but no
+   assets (the switchbox family is the reference case), or ships an
+   old-style gui that the current web UI cannot load.
+
+5. **Missing** — Plugins without modgui get a default thumbnail in the web UI.
    They still work, just look generic.
 
 ---

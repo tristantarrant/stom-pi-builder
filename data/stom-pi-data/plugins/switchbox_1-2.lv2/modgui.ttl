@@ -1,0 +1,18 @@
+@prefix modgui: <http://moddevices.com/ns/modgui#> .
+@prefix lv2:    <http://lv2plug.in/ns/lv2core#> .
+
+<http://moddevices.com/plugins/mod-devel/SwitchBox2>
+    modgui:gui [
+        modgui:resourcesDirectory <modgui> ;
+        modgui:iconTemplate <modgui/icon-switchbox.html> ;
+        modgui:stylesheet <modgui/switchbox2.css> ;
+        modgui:screenshot <modgui/SwitchBox2.png> ;
+        modgui:thumbnail <modgui/SwitchBox2-thumb.png> ;
+        modgui:brand "MOD" ;
+        modgui:label "Switchbox 1-2" ;
+        modgui:port [
+            lv2:index 0 ;
+            lv2:symbol "Switch" ;
+            lv2:name "Channel" ;
+        ] ;
+    ] .

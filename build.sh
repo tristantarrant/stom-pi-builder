@@ -248,6 +248,49 @@ build() {
   popd > /dev/null
 }
 
+# Copy a data bundle tree into LV2_DIR, filling only gaps (never replacing
+# files our own build just installed). Done file-by-file on purpose: `cp -rn`
+# is not reliable for directory merges across implementations (uutils cp
+# silently drops siblings after the first already-existing file).
+merge_bundle_noclobber() {
+  local src="$1"
+  local target="$LV2_DIR/$(basename "$src")"
+  mkdir -p "$target"
+  (
+    cd "$src" || exit 1
+    while IFS= read -r -d '' d; do
+      mkdir -p "$target/${d#./}"
+    done < <(find . -type d -print0)
+    while IFS= read -r -d '' f; do
+      local rel="${f#./}"
+      [ -e "$target/$rel" ] && continue
+      mkdir -p "$target/$(dirname "$rel")"
+      cp -v "$f" "$target/$rel"
+    done < <(find . -type f -print0)
+  )
+}
+
+# data/stom-pi-data holds our own overrides. Its modgui.ttl and modgui/ assets
+# replace whatever the plugin's make install shipped: several MOD plugins
+# install a modgui.ttl that references assets their install never copies (the
+# switchboxes are the canonical case), so the data tree is the authoritative
+# source for the GUI.
+overlay_bundle_gui() {
+  local src="$1"
+  local target="$LV2_DIR/$(basename "$src")"
+  [ -d "$target" ] || return 0
+  if [ -f "$src/modgui.ttl" ]; then
+    cp -v "$src/modgui.ttl" "$target/modgui.ttl"
+  fi
+  if [ -d "$src/modgui" ]; then
+    # Replace the whole directory so assets left behind by an earlier generated
+    # modgui cannot end up in the package.
+    rm -rf "$target/modgui"
+    mkdir -p "$target/modgui"
+    cp -rv "$src/modgui/." "$target/modgui/"
+  fi
+}
+
 install() {
   echo "=== Install: $NAME ==="
   if [ -n "$BUNDLES" ]; then
@@ -273,20 +316,33 @@ install() {
       ;;
     null)
       # Merge prebuilt metadata bundles (modgui assets, presets, ...) from the shared data/ dirs.
-      # --no-clobber: files produced by our own build above are authoritative. A stale copy under
+      # No-clobber: files produced by our own build above are authoritative. A stale copy under
       # data/ can desync port definitions vs the freshly compiled .so and crash hosts at runtime
       # (e.g. mod-lv2-data's midifilter.lv2 predates x42 master's "hold"/c2/c4 ports, which made
       # filter_preproc_midichord dereference NULL config buffers in jackd). Data copies only fill
       # gaps our build did not produce.
       for PLUGIN in $PLUGINS; do
-        find "$DIR/data" -name "$PLUGIN" -type d -exec cp -rnv {} "$LV2_DIR" \;
+        while IFS= read -r -d '' DATADIR; do
+          merge_bundle_noclobber "$DATADIR"
+        done < <(find "$DIR/data" -name "$PLUGIN" -type d -print0)
       done
       ;;
     *)
       # Same no-clobber rule: never replace files our build just installed.
-      find "$DIR/data" -name "$DATA_TYPE" -type d -exec cp -rvn {} "$LV2_DIR" \;
+      while IFS= read -r -d '' DATADIR; do
+        merge_bundle_noclobber "$DATADIR"
+      done < <(find "$DIR/data" -name "$DATA_TYPE" -type d -print0)
       ;;
   esac
+
+  # data/stom-pi-data is our own overlay: it applies regardless of how the
+  # upstream data is handled (including descriptors with `data: type: local`,
+  # which skip the legacy data merge entirely).
+  for PLUGIN in $PLUGINS; do
+    while IFS= read -r -d '' DATADIR; do
+      overlay_bundle_gui "$DATADIR"
+    done < <(find "$DIR/data/stom-pi-data" -name "$PLUGIN" -type d -print0 2>/dev/null)
+  done
 }
 
 package() {
@@ -549,6 +605,7 @@ HTMLEOF
       if [ "$num_ports" -gt 0 ]; then
         echo "        modgui:knob \"$knob_color\" ;"
         local first=true
+        local gui_index=0
         while IFS='|' read -r idx sym pname; do
           [ -z "$idx" ] && continue
           if [ "$first" = true ]; then
@@ -557,9 +614,13 @@ HTMLEOF
           else
             echo '        ] , ['
           fi
-          echo "            lv2:index $idx ;"
+          # mod-ui indexes modgui:port entries 0..N-1 (the LV2 port index is
+          # not used here; the symbol does the binding), so do not copy the
+          # control port's index from the plugin TTL.
+          echo "            lv2:index $gui_index ;"
           echo "            lv2:symbol \"$sym\" ;"
           echo "            lv2:name \"$pname\" ;"
+          gui_index=$((gui_index + 1))
         done <<< "$ports_data"
         echo '        ] ;'
       fi
@@ -572,6 +633,28 @@ HTMLEOF
       grep -q 'rdfs:' "$bundle_dir/manifest.ttl" || sed -i '1i @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .' "$bundle_dir/manifest.ttl"
       echo "<$uri> rdfs:seeAlso <modgui.ttl> ." >> "$bundle_dir/manifest.ttl"
     fi
+  done
+}
+
+# Make sure every bundle that ships a modgui.ttl (generated here or merged from
+# data/) is discoverable through its manifest. lilv only loads modgui.ttl when
+# the plugin resource points at it via rdfs:seeAlso; without this a data-provided
+# modgui is on disk but invisible to the web UI.
+ensure_modgui_ttl_refs() {
+  for bundle in $PLUGINS; do
+    local bundle_dir="$LV2_DIR/$bundle"
+    local manifest="$bundle_dir/manifest.ttl"
+    [ -f "$bundle_dir/modgui.ttl" ] || continue
+    [ -f "$manifest" ] || continue
+    grep -q "modgui.ttl" "$manifest" && continue
+
+    # Works for http(s): and other schemes (e.g. urn:).
+    local uri=$(grep -B1 'a lv2:Plugin' "$manifest" | grep -oP '<[^>]+>' | grep -vE 'lv2plug\.in|www\.w3\.org' | head -1 | tr -d '<>')
+    [ -z "$uri" ] && continue
+
+    grep -q 'rdfs:' "$manifest" || sed -i '1i @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .' "$manifest"
+    echo "<$uri> rdfs:seeAlso <modgui.ttl> ." >> "$manifest"
+    echo "MODGUI: linked modgui.ttl in $bundle"
   done
 }
 
@@ -1011,6 +1094,7 @@ for PLUGIN in "$@"; do
       fi
     fi
     generate_modgui
+    ensure_modgui_ttl_refs
     inject_description
     package
     save_build_sha
