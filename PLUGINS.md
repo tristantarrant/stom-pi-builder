@@ -9,6 +9,7 @@
 | bluesbreaker | Marshall Bluesbreaker overdrive emulation | Make | 1 |
 | bluesfuse | BluesFuse Preamp — Xotic BB Preamp overdrive: 1.5 / AT / Bass / Comp / MB variants (Faust DSP) | Make | 1 |
 | cheekyape | DigiTech Bad Monkey tube overdrive: TS clipper + 107 Hz gyrator LOW and active HIGH, AMP/MIXER outputs (Faust DSP) | Make | 1 |
+| caterwaul | Nine Screamer-family overdrives: 1977 op-amp OD, 1979/1982/1985/1986, 1989 Exar, 1998 Turbo, 1999 Hot, 2002 Keeley mod (Faust DSP) | Make | 1 |
 | collisiondrive | CollisionDrive overdrive pedal | Make | 1 |
 | dm-ds1 | Boss DS-1 distortion (Rust) | Rust | 1 |
 | dm-fuzz | Fuzz distortion (Rust) | Rust | 1 |
