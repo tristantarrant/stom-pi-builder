@@ -60,6 +60,7 @@
 | gxvstb | Tone Bender variant | Make | 1 |
 | metaltone | Metal Tone distortion pedal | Make | 1 |
 | mod-distortion | MOD distortion plugins | Make | 2 |
+| mohair | Big Muff Pi family (seven traced versions: Triangle, V2, op-amp, Green/Black Russian, NYC, Tone Wicker) with mids, tone-bypass and wicker switches (circuit-solver C++ DSP) | Make | 1 |
 | nhe-factotum | Octave fuzz drive | Make | 1 |
 | octobass | OctoBASS distortion (Neural Amp Modeler A2, CMake monorepo) | CMake | 1 |
 | overbrew | Interfax Harmonic Percolator hybrid germanium/silicon fuzz-drive: stock/Albini component sets, Ge/Off/Si clipper (circuit-solver C++ DSP) | Make | 1 |
